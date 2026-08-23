@@ -25,7 +25,6 @@ public class UserInputManager {
 
         int choice = reader.nextInt();
 
-        // TODO: If stimulation, ask the user more questions
         return choice;
     }
 
@@ -54,6 +53,7 @@ public class UserInputManager {
     }
 
     // TODO: Add description
+    // TODO: Do I really need to limit????????????????
     public int promptForNumberOfLaps() {
         System.out.print("How many laps do you want in the race? (1 to 20): ");
         // TODO: What if the user's input is not an int

@@ -21,7 +21,7 @@ public class Main {
         } else {
             System.out.println("Loading data from CSV file...");
             CsvParser parser = new CsvParser();
-            List<Driver> drivers = parser.parseCsv("karttimes.csv"); // ודאי שהקובץ בתיקיית הפרויקט
+            List<Driver> drivers = parser.parseCsv("karttimes.csv");
 
             RaceCalculator calculator = new RaceCalculator();
             RaceResult result = calculator.getFastestResult(drivers);
