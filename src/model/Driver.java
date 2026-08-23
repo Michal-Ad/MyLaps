@@ -1,0 +1,50 @@
+package model;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class Driver {
+    private String kartNumber;
+    private List<Lap> laps;
+
+    // Default constructor
+    public Driver() {
+        this.laps = new ArrayList<>();
+    }
+
+    // Parameterized constructor
+    public Driver(String kartNumber) {
+        this.kartNumber = kartNumber;
+        this.laps = new ArrayList<>();
+    }
+
+    // Helper method to add a lap easily
+    public void addLap(Lap lap) {
+        this.laps.add(lap);
+    }
+
+    // Getters and Setters
+    public String getKartNumber() {
+        return kartNumber;
+    }
+
+    public void setKartNumber(String kartNumber) {
+        this.kartNumber = kartNumber;
+    }
+
+    public List<Lap> getLaps() {
+        return laps;
+    }
+
+    public void setLaps(List<Lap> laps) {
+        this.laps = laps;
+    }
+
+    @Override
+    public String toString() {
+        return "Driver{" +
+                "kartNumber='" + kartNumber + '\'' +
+                ", lapsCount=" + (laps != null ? laps.size() : 0) +
+                '}';
+    }
+}
