@@ -1,4 +1,5 @@
 import model.Driver;
+import model.Lap;
 import model.RaceResult;
 import parser.CsvParser;
 import service.CsvCreator;
@@ -34,6 +35,14 @@ public class Main {
 
         RaceCalculator calculator = new RaceCalculator();
         RaceResult result = calculator.getFastestResult(drivers);
+
+        System.out.println("\n--- All Drivers Best Laps ---");
+        for (Driver d : drivers) {
+            Lap fastest = d.getFastestLap();
+            if (fastest != null) {
+                System.out.println("Kart #" + d.getKartNumber() + " -> Best Lap: " + fastest.getDurationInSeconds() + " seconds (Lap #" + fastest.getLapNumber() + ")");
+            }
+        }
 
         if (result != null) {
             System.out.println("\n--- Race Results ---");
