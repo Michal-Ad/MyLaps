@@ -4,6 +4,11 @@ import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Represents a kart driver in the race.
+ * Stores the driver's kart number, their recorded laps,
+ * and the last time they crossed the timing line.
+ */
 public class Driver {
     private String kartNumber;
     private List<Lap> laps;

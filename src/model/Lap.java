@@ -1,5 +1,10 @@
 package model;
 
+/**
+ * Represents a single completed lap by a driver.
+ * Contains the lap number, the start time of the lap,
+ * and the total duration it took to complete in seconds.
+ */
 public class Lap {
     private int lapNumber;
     private String startTime;
