@@ -1,14 +1,18 @@
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 import model.Driver;
 import model.RaceResult;
 import parser.CsvParser;
+import service.CsvCreator;
 import service.RaceCalculator;
 import ui.UserInputManager;
 
 import java.util.List;
 
+/**
+ * Main entry point for the Kart Racing application.
+ * Manages user interaction, race simulation/data loading, and displays race results.
+ */
 public class Main {
+
     public static void main(String[] args) {
         UserInputManager inputManager = new UserInputManager();
         int userChoice = inputManager.promptUserForMode();
@@ -17,22 +21,29 @@ public class Main {
             int numberOfDrivers = inputManager.promptForNumberOfDrivers();
             int numberOfLaps = inputManager.promptForNumberOfLaps();
             System.out.println("Starting simulation with " + numberOfDrivers + " drivers and " + numberOfLaps + " " + (numberOfLaps == 1 ? "lap" : "laps") + "...");
-            // TODO: Add logic for taking the numbers into CSV file
+
+            // Create the simulator object and generate the race data file
+            CsvCreator csvCreator = new CsvCreator();
+            csvCreator.generateSimulationCsv(numberOfDrivers, numberOfLaps);
         } else {
             System.out.println("Loading data from CSV file...");
-            CsvParser parser = new CsvParser();
-            List<Driver> drivers = parser.parseCsv("karttimes.csv");
+        }
 
-            RaceCalculator calculator = new RaceCalculator();
-            RaceResult result = calculator.getFastestResult(drivers);
+        CsvParser parser = new CsvParser();
+        List<Driver> drivers = parser.parseCsv("karttimes.csv");
 
-            // TODO: change to actual message
-            if (result != null) {
-                System.out.println("🏆 Winner Found! Kart #" + result.getKartNumber() +
-                        " with a time of " + result.getFastestLap().getDurationInSeconds() + " seconds.");
-            } else {
-                System.out.println("Could not calculate race results.");
-            }
+        RaceCalculator calculator = new RaceCalculator();
+        RaceResult result = calculator.getFastestResult(drivers);
+
+        if (result != null) {
+            System.out.println("\n--- Race Results ---");
+            System.out.println("Winner Kart Number: #" + result.getKartNumber());
+            System.out.println("Fastest Lap Details:");
+            System.out.println(" - Lap Number: " + result.getFastestLap().getLapNumber());
+            System.out.println(" - Lap Duration: " + result.getFastestLap().getDurationInSeconds() + " seconds");
+            System.out.println(" - Start Time: " + result.getFastestLap().getStartTime());
+        } else {
+            System.out.println("Could not calculate race results.");
         }
     }
 }
