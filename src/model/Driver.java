@@ -54,4 +54,22 @@ public class Driver {
     public void setLastPassingTime(LocalTime lastPassingTime) {
         this.lastPassingTime = lastPassingTime;
     }
+
+    /**
+     * Finds and returns the driver's fastest lap based on duration.
+     * @return The fastest Lap, or null if the driver has no laps.
+     */
+    public Lap getFastestLap() {
+        if (laps == null || laps.isEmpty()) {
+            return null;
+        }
+
+        Lap fastest = laps.getFirst();
+        for (Lap lap : laps) {
+            if (lap.getDurationInSeconds() < fastest.getDurationInSeconds()) {
+                fastest = lap;
+            }
+        }
+        return fastest;
+    }
 }
