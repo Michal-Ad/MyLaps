@@ -4,16 +4,18 @@ import java.util.Random;
 import java.util.Scanner;
 
 /**
- * Manages user interactions and prompts in the console.
- * @author Michal Ad // TODO: Add details
+ * Manages user interactions, console menus, and input validations for the race simulation.
  */
-
 public class UserInputManager {
 
-    Scanner reader = new Scanner(System.in);
+    private final Scanner reader = new Scanner(System.in);
     private final Random random = new Random();
 
-    // TODO: Add description
+    /**
+     * Prompts the user to choose between running a new simulation or using an existing CSV file.
+     *
+     * @return The user's choice (1 for simulation, 2 for CSV file).
+     */
     public int promptUserForMode() {
         System.out.println("========================================");
         System.out.println("  Welcome to the MYLAPS Race Simulator! ");
@@ -23,22 +25,23 @@ public class UserInputManager {
         System.out.println("2. Use data from 'karttimes.csv' file");
         System.out.print("Enter your choice (1 or 2): ");
 
-        int choice = reader.nextInt();
-
-        return choice;
+        return reader.nextInt();
     }
 
-    // TODO: Add description
+    /**
+     * Prompts the user to specify the number of drivers participating in the simulated race.
+     * Validates the range (2 to 5) and falls back to a random choice if invalid twice.
+     *
+     * @return The validated number of drivers.
+     */
     public int promptForNumberOfDrivers() {
         System.out.print("How many drivers do you want in the race? (2 to 5): ");
-        // TODO: What if the user's input is not an int
         int drivers = reader.nextInt();
 
         if (drivers >= 2 && drivers <= 5) {
             return drivers;
         }
 
-        // If the user choose a number out of the range, we try again
         System.out.print("Invalid range! Please try again (2 to 5): ");
         drivers = reader.nextInt();
 
@@ -46,36 +49,35 @@ public class UserInputManager {
             return drivers;
         }
 
-        // If out of range in the 2nd time - we choose for him randomly
-        int randomDrivers = random.nextInt(4) + 2; // Random number, 2-5
+        int randomDrivers = random.nextInt(4) + 2;
         System.out.println("Invalid input again. System chose " + randomDrivers + " drivers for you automatically.");
         return randomDrivers;
     }
 
-    // TODO: Add description
-    // TODO: Do I really need to limit????????????????
+    /**
+     * Prompts the user to specify the number of laps for each driver in the simulated race.
+     * Validates the minimum requirement and falls back to a random choice if invalid twice.
+     *
+     * @return The validated number of laps.
+     */
     public int promptForNumberOfLaps() {
-        System.out.print("How many laps do you want in the race? (1 to 20): ");
-        // TODO: What if the user's input is not an int
+        System.out.print("How many laps do you want in the race? (1 to 50): ");
         int laps = reader.nextInt();
 
-        if (laps >= 1 && laps <= 20) {
+        if (laps >= 1 && laps <= 50) {
             return laps;
         }
 
-        // If the user choose a number out of the range, we try again
-        System.out.print("Invalid range! Please try again (1 to 20): ");
+        System.out.print("Invalid range! Please try again (1 to 50): ");
         laps = reader.nextInt();
 
-        if (laps >= 1 && laps <= 20) {
+        if (laps >= 1 && laps <= 50) {
             return laps;
         }
 
-        // If out of range in the 2nd time - we choose for him randomly
-        int randomLaps = random.nextInt(20) + 1; // Random number, 2-20
+        int randomLaps = random.nextInt(50) + 1;
         String lapWord = (randomLaps == 1) ? "lap" : "laps";
         System.out.println("Invalid input again. System chose " + randomLaps + " " + lapWord + " for you automatically.");
         return randomLaps;
     }
-
 }
