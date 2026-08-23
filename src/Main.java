@@ -8,8 +8,9 @@ public class Main {
         int userChoice = inputManager.promptUserForMode();
 
         if (userChoice == 1) {
-            System.out.println("Starting simulation...");
-            // TODO: Add questions about
+            int numberOfDrivers = inputManager.promptForNumberOfDrivers();
+            int numberOfLaps = inputManager.promptForNumberOfLaps();
+            System.out.println("Starting simulation with " + numberOfDrivers + " drivers and " + numberOfLaps + " " + (numberOfLaps == 1 ? "lap" : "laps") + "...");
         } else {
             System.out.println("Loading data from CSV file...");
             // TODO: Add reading
