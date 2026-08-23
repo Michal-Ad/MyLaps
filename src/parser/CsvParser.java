@@ -10,6 +10,9 @@ import java.time.LocalTime;
 import java.time.temporal.ChronoUnit;
 import java.util.*;
 
+/**
+ * Parses CSV files containing race data and transforms raw records into structured Driver and Lap objects.
+ */
 public class CsvParser {
 
     /**

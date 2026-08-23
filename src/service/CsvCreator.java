@@ -5,6 +5,9 @@ import java.io.IOException;
 import java.io.PrintWriter;
 import java.util.Random;
 
+/**
+ * Responsible for generating simulated race data and writing it to a CSV file.
+ */
 public class CsvCreator {
 
     /**
