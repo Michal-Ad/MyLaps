@@ -1,18 +1,20 @@
 package model;
 
+import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.List;
 
 public class Driver {
     private String kartNumber;
     private List<Lap> laps;
+    private LocalTime lastPassingTime;
 
-    // Default constructor
+    // 1. Default constructor
     public Driver() {
         this.laps = new ArrayList<>();
     }
 
-    // Parameterized constructor
+    // 2. Constructor with kartNumber
     public Driver(String kartNumber) {
         this.kartNumber = kartNumber;
         this.laps = new ArrayList<>();
@@ -40,11 +42,11 @@ public class Driver {
         this.laps = laps;
     }
 
-    @Override
-    public String toString() {
-        return "Driver{" +
-                "kartNumber='" + kartNumber + '\'' +
-                ", lapsCount=" + (laps != null ? laps.size() : 0) +
-                '}';
+    public LocalTime getLastPassingTime() {
+        return lastPassingTime;
+    }
+
+    public void setLastPassingTime(LocalTime lastPassingTime) {
+        this.lastPassingTime = lastPassingTime;
     }
 }
