@@ -15,14 +15,18 @@ import java.util.*;
  */
 public class CsvParser {
 
+    // Maximum allowed unique drivers in a single simulation run
+    private static final int MAX_DRIVERS = 5;
+
     /**
      * Parses the CSV file containing kart passing times and builds a list of drivers with their laps.
      *
      * @param filePath The path to the CSV file.
-     * @return A list of Driver objects containing all calculated laps.
+     * @return A list of Driver objects containing all calculated laps (capped at 5 drivers).
      */
     public List<Driver> parseCsv(String filePath) {
         Map<String, Driver> driversMap = new HashMap<>();
+        boolean warningShown = false;
 
         try (BufferedReader br = new BufferedReader(new FileReader(filePath))) {
             String line;
@@ -43,6 +47,15 @@ public class CsvParser {
 
                 // Case 1: First time we see this driver (Start line)
                 if (!driversMap.containsKey(kartNumber)) {
+                    // If we reached the max limit and this is a new driver, ignore them
+                    if (driversMap.size() >= MAX_DRIVERS) {
+                        // will show the warning only on the first extra driver
+                        if (!warningShown) {
+                            System.out.println("Note: Detected more than " + MAX_DRIVERS + " unique drivers. Processing the first " + MAX_DRIVERS + " participants.");
+                            warningShown = true;
+                        }
+                        continue; // Skip this extra driver completely
+                    }
                     Driver newDriver = new Driver(kartNumber);
                     newDriver.setLastPassingTime(currentTime);
                     driversMap.put(kartNumber, newDriver);
