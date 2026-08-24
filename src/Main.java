@@ -36,7 +36,7 @@ public class Main {
         RaceCalculator calculator = new RaceCalculator();
         RaceResult result = calculator.getFastestResult(drivers);
 
-        System.out.println("\n--- All Drivers Best Laps ---");
+        System.out.println("\n--- All Drivers' Best Laps ---");
         for (Driver d : drivers) {
             Lap fastest = d.getFastestLap();
             if (fastest != null) {
