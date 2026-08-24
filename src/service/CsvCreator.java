@@ -42,6 +42,18 @@ public class CsvCreator {
                         minute++;
                     }
 
+                    // Handle hour overflow if minutes exceed 59
+                    while (minute >= 60) {
+                        minute -= 60;
+                        hour++;
+                    }
+
+                    // TODO: Consider switching to a relative time format (e.g., elapsed seconds from race start)
+                    // if races are expected to span across multiple days (beyond 24 hours).
+                    while (hour >= 24) {
+                        hour -= 24;
+                    }
+
                     writer.println(driverId + "," + String.format("%02d:%02d:%02d", hour, minute, second));
                 }
             }

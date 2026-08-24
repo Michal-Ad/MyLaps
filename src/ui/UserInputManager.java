@@ -61,21 +61,21 @@ public class UserInputManager {
      * @return The validated number of laps.
      */
     public int promptForNumberOfLaps() {
-        System.out.print("How many laps do you want in the race? (1 to 50): ");
+        System.out.print("How many laps do you want in the race? (1 to 100): ");
         int laps = reader.nextInt();
 
-        if (laps >= 1 && laps <= 50) {
+        if (laps >= 1 && laps <= 100) {
             return laps;
         }
 
-        System.out.print("Invalid range! Please try again (1 to 50): ");
+        System.out.print("Invalid range! Please try again (1 to 100): ");
         laps = reader.nextInt();
 
-        if (laps >= 1 && laps <= 50) {
+        if (laps >= 1 && laps <= 100) {
             return laps;
         }
 
-        int randomLaps = random.nextInt(50) + 1;
+        int randomLaps = random.nextInt(100) + 1;
         String lapWord = (randomLaps == 1) ? "lap" : "laps";
         System.out.println("Invalid input again. System chose " + randomLaps + " " + lapWord + " for you automatically.");
         return randomLaps;
