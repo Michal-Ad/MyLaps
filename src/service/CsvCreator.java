@@ -48,8 +48,6 @@ public class CsvCreator {
                         hour++;
                     }
 
-                    // TODO: Consider switching to a relative time format (e.g., elapsed seconds from race start)
-                    // if races are expected to span across multiple days (beyond 24 hours).
                     while (hour >= 24) {
                         hour -= 24;
                     }
